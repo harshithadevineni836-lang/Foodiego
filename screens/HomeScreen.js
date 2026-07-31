@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
   View,
@@ -7,6 +7,7 @@ import {
   FlatList,
   ScrollView,
   Button,
+  TouchableOpacity,
 } from "react-native";
 
 import Header from "../components/Header";
@@ -26,6 +27,16 @@ export default function HomeScreen({ navigation }) {
     { emoji: "🍗", name: "Biryani" },
   ];
 
+  const [activeIcon, setActiveIcon] = useState("");
+
+  const handleIconPress = (icon) => {
+    setActiveIcon(icon);
+
+    setTimeout(() => {
+      setActiveIcon("");
+    }, 300);
+  };
+
   return (
     <ScrollView style={styles.container}>
 
@@ -35,18 +46,54 @@ export default function HomeScreen({ navigation }) {
         message="Enjoy your favorite food at the best price!"
       />
 
+      {/* Icons */}
       <View style={styles.iconRow}>
-        <Ionicons name="home" size={35} color="#FF9800" />
-        <Ionicons name="search" size={35} color="#4CAF50" />
-        <Ionicons name="heart" size={35} color="red" />
-        <Ionicons name="cart" size={35} color="#3F51B5" />
 
-        <Ionicons
-          name="person-circle"
-          size={35}
-          color="#9C27B0"
-          onPress={() => navigation.navigate("Profile")}
-        />
+        <TouchableOpacity onPress={() => handleIconPress("home")}>
+          <Ionicons
+            name="home"
+            size={35}
+            color={activeIcon === "home" ? "#FFD700" : "#FF9800"}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => handleIconPress("search")}>
+          <Ionicons
+            name="search"
+            size={35}
+            color={activeIcon === "search" ? "#FFD700" : "#4CAF50"}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => handleIconPress("heart")}>
+          <Ionicons
+            name="heart"
+            size={35}
+            color={activeIcon === "heart" ? "#FFD700" : "red"}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => handleIconPress("cart")}>
+          <Ionicons
+            name="cart"
+            size={35}
+            color={activeIcon === "cart" ? "#FFD700" : "#3F51B5"}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => {
+            handleIconPress("profile");
+            navigation.navigate("Profile");
+          }}
+        >
+          <Ionicons
+            name="person-circle"
+            size={35}
+            color={activeIcon === "profile" ? "#FFD700" : "#9C27B0"}
+          />
+        </TouchableOpacity>
+
       </View>
 
       <Text style={styles.heading}>Categories</Text>
